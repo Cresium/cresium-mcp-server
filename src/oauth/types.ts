@@ -54,3 +54,9 @@ export interface OAuthDeps {
   readonly logger: Logger;
   readonly sealer: Sealer;
 }
+
+export interface IssueTokensRequest {
+  readonly grant: Grant;
+  readonly refreshToken: string;
+  readonly now: number;
+}
