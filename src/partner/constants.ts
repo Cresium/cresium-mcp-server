@@ -14,6 +14,8 @@ export const CREDENTIAL_HEADERS = {
 
 export const VISIBLE_API_KEY_CHARS = 4;
 
+export const COMPANY_ID_PATTERN = /^\d+$/;
+
 const SECRET_HEADERS = [CREDENTIAL_HEADERS.apiKey, CREDENTIAL_HEADERS.secret];
 
 /** Where a credential would sit if code logged the request headers, the credentials or the session. Nothing logs them today; the logger censors these paths as a second net. */

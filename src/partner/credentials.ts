@@ -1,7 +1,9 @@
-import { CREDENTIAL_HEADERS, VISIBLE_API_KEY_CHARS } from "./constants.ts";
+import {
+  COMPANY_ID_PATTERN,
+  CREDENTIAL_HEADERS,
+  VISIBLE_API_KEY_CHARS,
+} from "./constants.ts";
 import type { CredentialsResult } from "./types.ts";
-
-const COMPANY_ID_PATTERN = /^\d+$/;
 
 export function readCredentials(headers: Headers): CredentialsResult {
   const apiKey = headers.get(CREDENTIAL_HEADERS.apiKey)?.trim() ?? "";

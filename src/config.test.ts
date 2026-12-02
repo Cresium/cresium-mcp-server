@@ -7,6 +7,9 @@ const VALID = {
   CRESIUM_SANDBOX_API_URL: "https://api.develop.cresium.app",
   CRESIUM_PRODUCTION_API_URL: "https://api.cresium.app/",
   CRESIUM_DOCS_URL: "https://docs.cresium.com",
+  OAUTH_SEALING_KEY: Buffer.alloc(32, 1).toString("base64"),
+  OAUTH_REDIRECT_URIS:
+    "https://claude.ai/api/mcp/auth_callback, https://chatgpt.com/connector_platform_oauth_redirect",
 };
 
 describe("loadConfig", () => {
@@ -31,5 +34,21 @@ describe("loadConfig", () => {
         CRESIUM_SANDBOX_API_URL: "http://api.develop.cresium.app",
       }),
     ).toThrow(/https/);
+  });
+
+  it("keeps the OAuth redirect URIs exactly as configured", () => {
+    expect(loadConfig(VALID).oauth.redirectUris).toEqual([
+      "https://claude.ai/api/mcp/auth_callback",
+      "https://chatgpt.com/connector_platform_oauth_redirect",
+    ]);
+  });
+
+  it("refuses a sealing key that is not 32 bytes", () => {
+    expect(() =>
+      loadConfig({
+        ...VALID,
+        OAUTH_SEALING_KEY: Buffer.alloc(16).toString("base64"),
+      }),
+    ).toThrow(/OAUTH_SEALING_KEY/);
   });
 });
