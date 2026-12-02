@@ -14,6 +14,7 @@ import { LOOPBACK_HOSTNAMES } from "../constants.ts";
 import { createDocsTools } from "../docs/tools.ts";
 import { createMcpEndpoint } from "../mcp/server.ts";
 import { createAccessTokenReader } from "../oauth/access.ts";
+import { createAuthorizeEndpoint } from "../oauth/authorize.ts";
 import { OAUTH_PATHS } from "../oauth/constants.ts";
 import { createMetadataEndpoint } from "../oauth/metadata.ts";
 import { createRegisterEndpoint } from "../oauth/register.ts";
@@ -53,6 +54,10 @@ export function createApp({ config, logger }: AppDeps): Express {
   app.post(
     OAUTH_PATHS.register,
     toNodeHandler({ fetch: createRegisterEndpoint(oauth) }, { onerror }),
+  );
+  app.all(
+    OAUTH_PATHS.authorize,
+    toNodeHandler({ fetch: createAuthorizeEndpoint(oauth) }, { onerror }),
   );
 
   const ensureConnected = createConnectionGuard();
