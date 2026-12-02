@@ -12,6 +12,9 @@ const endpoint = createMcpEndpoint({
   timeoutMs: 1000,
   ensureConnected: () => Promise.resolve(),
   logger: captureLogger().logger,
+  readAccessToken: () => undefined,
+  resourceMetadataUrl:
+    "http://localhost/.well-known/oauth-protected-resource/sandbox",
 });
 
 describe("createMcpEndpoint", () => {

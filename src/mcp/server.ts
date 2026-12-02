@@ -11,6 +11,7 @@ import {
   SERVER_INFO,
   UNAUTHORIZED_STATUS,
 } from "../constants.ts";
+import { CREDENTIAL_HEADERS } from "../partner/constants.ts";
 import { maskApiKey, readCredentials } from "../partner/credentials.ts";
 import { connectedTo } from "../partner/environment.ts";
 import type { PartnerSession } from "../partner/types.ts";
@@ -86,6 +87,19 @@ function buildMcpServer(
   return server;
 }
 
+function oauthChallenge(
+  headers: Headers,
+  resourceMetadataUrl: string,
+): Record<string, string> {
+  if (headers.has(CREDENTIAL_HEADERS.apiKey)) return {};
+  const tokenRejected = headers.has(CREDENTIAL_HEADERS.authorization)
+    ? 'error="invalid_token", '
+    : "";
+  return {
+    "WWW-Authenticate": `Bearer ${tokenRejected}resource_metadata="${resourceMetadataUrl}"`,
+  };
+}
+
 function parseBody(text: string): McpBody {
   try {
     const value: unknown = JSON.parse(text);
@@ -116,14 +130,17 @@ export function createMcpEndpoint(
   options: McpEndpointOptions,
 ): (request: Request) => Promise<Response> {
   return async (request) => {
-    const result = readCredentials(request.headers);
+    const result = readCredentials(request.headers, options.readAccessToken);
     if (!result.ok) {
       return Response.json(
         {
           error: "missing_credentials",
           message: `Credenciales inválidas: ${result.problems.join("; ")}.`,
         },
-        { status: UNAUTHORIZED_STATUS },
+        {
+          status: UNAUTHORIZED_STATUS,
+          headers: oauthChallenge(request.headers, options.resourceMetadataUrl),
+        },
       );
     }
     const body = await readMcpBody(request);

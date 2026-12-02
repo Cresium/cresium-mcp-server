@@ -6,11 +6,17 @@ import { toNodeHandler } from "@modelcontextprotocol/node";
 import type { ErrorRequestHandler, Express } from "express";
 import express from "express";
 
+import { getOAuthProtectedResourceMetadataUrl } from "@modelcontextprotocol/server";
+
 import { createConnectionGuard } from "../api/connection.ts";
 import { API_TOOLS } from "../api/tools.ts";
 import { LOOPBACK_HOSTNAMES } from "../constants.ts";
 import { createDocsTools } from "../docs/tools.ts";
 import { createMcpEndpoint } from "../mcp/server.ts";
+import { createAccessTokenReader } from "../oauth/access.ts";
+import { createMetadataEndpoint } from "../oauth/metadata.ts";
+import { resourceUrl } from "../oauth/resource.ts";
+import { createSealer } from "../oauth/seal.ts";
 import { ENVIRONMENTS } from "../partner/constants.ts";
 import type { AppDeps } from "./types.ts";
 
@@ -28,7 +34,16 @@ export function createApp({ config, logger }: AppDeps): Express {
     ? [...LOOPBACK_HOSTNAMES]
     : [hostname];
   app.use(hostHeaderValidation(allowedHosts));
+  app.get(
+    [
+      "/.well-known/oauth-authorization-server",
+      "/.well-known/oauth-protected-resource/*splat",
+    ],
+    toNodeHandler({ fetch: createMetadataEndpoint(config.baseUrl) }),
+  );
   app.use(originValidation(allowedHosts));
+
+  const sealer = createSealer(config.oauth.sealingKey);
 
   const ensureConnected = createConnectionGuard();
   const tools = [...API_TOOLS, ...createDocsTools(config.docsUrl)];
@@ -40,6 +55,10 @@ export function createApp({ config, logger }: AppDeps): Express {
       timeoutMs: config.toolTimeoutMs,
       ensureConnected,
       logger,
+      readAccessToken: createAccessTokenReader(sealer, environment),
+      resourceMetadataUrl: getOAuthProtectedResourceMetadataUrl(
+        new URL(resourceUrl(config.baseUrl, environment)),
+      ),
     });
     app.all(`/${environment}`, toNodeHandler({ fetch: mcp }));
   }

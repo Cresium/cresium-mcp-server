@@ -1,6 +1,6 @@
 import type { Logger } from "pino";
 
-import type { Environment } from "../partner/types.ts";
+import type { AccessTokenReader, Environment } from "../partner/types.ts";
 import type { ConnectionGuard, ToolDef } from "../tools/types.ts";
 
 export interface McpEndpointOptions {
@@ -10,6 +10,8 @@ export interface McpEndpointOptions {
   readonly timeoutMs: number;
   readonly ensureConnected: ConnectionGuard;
   readonly logger: Logger;
+  readonly readAccessToken: AccessTokenReader;
+  readonly resourceMetadataUrl: string;
 }
 
 export interface PromptDef {
