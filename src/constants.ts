@@ -19,6 +19,7 @@ export const LOG_LEVELS = [
 export const BAD_REQUEST_STATUS = 400;
 export const UNAUTHORIZED_STATUS = 401;
 export const NOT_FOUND_STATUS = 404;
+export const CREATED_STATUS = 201;
 
 export const USER_FACING_ERROR_NAME = "UserFacingError";
 

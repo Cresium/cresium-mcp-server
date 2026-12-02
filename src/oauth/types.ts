@@ -1,4 +1,7 @@
+import type { Logger } from "pino";
 import type * as z from "zod";
+
+import type { Config } from "../types.ts";
 
 import type { GRANT_KINDS } from "./constants.ts";
 import type { grantSchema } from "./schema.ts";
@@ -16,4 +19,10 @@ export interface Sealer {
     token: string,
     now: number,
   ): GrantOf<K> | undefined;
+}
+
+export interface OAuthDeps {
+  readonly config: Config;
+  readonly logger: Logger;
+  readonly sealer: Sealer;
 }
