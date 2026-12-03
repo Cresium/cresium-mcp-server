@@ -10,6 +10,10 @@ export interface PartnerCredentials {
   readonly companyId: string;
 }
 
+export type AccessTokenReader = (
+  token: string,
+) => PartnerCredentials | undefined;
+
 export type CredentialsResult =
   | { readonly ok: true; readonly credentials: PartnerCredentials }
   | { readonly ok: false; readonly problems: readonly string[] };

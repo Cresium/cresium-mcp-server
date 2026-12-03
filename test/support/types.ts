@@ -49,3 +49,8 @@ export interface ToolText {
   readonly isError: boolean;
   readonly text: string;
 }
+
+export interface Testbed {
+  readonly app: RunningApp;
+  readonly sandbox: FakeCresium;
+}
