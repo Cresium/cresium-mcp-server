@@ -25,10 +25,10 @@ describe("createSealer", () => {
 
   it("refuses a token with one character changed", () => {
     const token = sealer.seal(ACCESS);
-    const last = token.at(-1) === "A" ? "B" : "A";
-    expect(
-      sealer.open("access", `${token.slice(0, -1)}${last}`, NOW),
-    ).toBeUndefined();
+    const middle = Math.floor(token.length / 2);
+    const swapped = token[middle] === "A" ? "B" : "A";
+    const tampered = `${token.slice(0, middle)}${swapped}${token.slice(middle + 1)}`;
+    expect(sealer.open("access", tampered, NOW)).toBeUndefined();
   });
 
   it("refuses an access token opened as a refresh token", () => {
