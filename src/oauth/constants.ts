@@ -7,6 +7,8 @@ export const SEALED_TOKEN_VERSION = "v1";
 export const GRANT_KINDS = ["code", "access", "refresh"] as const;
 
 export const CODE_TTL_MS = 60_000;
+export const ACCESS_TOKEN_TTL_MS = 60 * 60_000;
+export const GRANT_MAX_AGE_MS = 30 * 24 * 60 * 60_000;
 
 export const OAUTH_PATHS = {
   authorize: "/authorize",
@@ -21,6 +23,7 @@ export const FORM_FIELDS = {
 } as const;
 
 export const PKCE_METHOD = "S256";
+export const PKCE_VERIFIER_PATTERN = /^[A-Za-z0-9\-._~]{43,128}$/;
 export const PKCE_CHALLENGE_PATTERN = /^[A-Za-z0-9\-_]{43}$/;
 
 export const AUTHORIZATION_CODE_GRANT = "authorization_code";

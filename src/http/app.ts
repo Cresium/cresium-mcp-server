@@ -20,6 +20,7 @@ import { createMetadataEndpoint } from "../oauth/metadata.ts";
 import { createRegisterEndpoint } from "../oauth/register.ts";
 import { resourceUrl } from "../oauth/resource.ts";
 import { createSealer } from "../oauth/seal.ts";
+import { createTokenEndpoint } from "../oauth/token.ts";
 import { ENVIRONMENTS } from "../partner/constants.ts";
 import type { AppDeps } from "./types.ts";
 
@@ -54,6 +55,10 @@ export function createApp({ config, logger }: AppDeps): Express {
   app.post(
     OAUTH_PATHS.register,
     toNodeHandler({ fetch: createRegisterEndpoint(oauth) }, { onerror }),
+  );
+  app.post(
+    OAUTH_PATHS.token,
+    toNodeHandler({ fetch: createTokenEndpoint(oauth) }, { onerror }),
   );
   app.all(
     OAUTH_PATHS.authorize,
