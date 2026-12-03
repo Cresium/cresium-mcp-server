@@ -7,6 +7,7 @@ import {
   RESPONSE_TYPE,
   UNKNOWN_CLIENT,
 } from "./constants.ts";
+import { isAllowedRedirect } from "./redirect.ts";
 import { environmentOfResource } from "./resource.ts";
 import type { AuthorizationRequestResult } from "./types.ts";
 
@@ -16,7 +17,7 @@ export function readAuthorizationRequest(
 ): AuthorizationRequestResult {
   const clientId = params.get("client_id") ?? "";
   const redirectUri = params.get("redirect_uri") ?? "";
-  const isKnownRedirect = oauth.redirectUris.includes(redirectUri);
+  const isKnownRedirect = isAllowedRedirect(redirectUri, oauth.redirectUris);
   if (!clientId || !isKnownRedirect) {
     return {
       kind: "unsafeRedirect",

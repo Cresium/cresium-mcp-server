@@ -1,6 +1,6 @@
 import { LOOPBACK_HOSTNAMES } from "../constants.ts";
 
-function isLoopback(uri: string): boolean {
+export function isLoopback(uri: string): boolean {
   if (!URL.canParse(uri)) return false;
   const { protocol, hostname } = new URL(uri);
   const isHttp = protocol === "http:" || protocol === "https:";
