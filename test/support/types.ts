@@ -1,4 +1,9 @@
-import type { Client, ClientOptions } from "@modelcontextprotocol/client";
+import type {
+  Client,
+  ClientOptions,
+  OAuthClientProvider,
+  StoredOAuthTokens,
+} from "@modelcontextprotocol/client";
 import type { Logger } from "pino";
 
 import type { Environment } from "../../src/partner/types.ts";
@@ -48,6 +53,12 @@ export interface CapturedLogger {
 export interface ToolText {
   readonly isError: boolean;
   readonly text: string;
+}
+
+export interface MemoryOAuthClient {
+  readonly provider: OAuthClientProvider;
+  authorizationUrl(): URL | undefined;
+  tokens(): StoredOAuthTokens | undefined;
 }
 
 export interface Testbed {
