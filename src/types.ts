@@ -1,3 +1,5 @@
+import type { KeyObject } from "node:crypto";
+
 import type { LOG_LEVELS } from "./constants.ts";
 import type { Environment } from "./partner/types.ts";
 
@@ -10,4 +12,10 @@ export interface Config {
   readonly docsUrl: string;
   readonly toolTimeoutMs: number;
   readonly logLevel: LogLevel;
+  readonly oauth: OAuthConfig;
+}
+
+export interface OAuthConfig {
+  readonly sealingKey: KeyObject;
+  readonly redirectUris: readonly string[];
 }
