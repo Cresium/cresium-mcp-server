@@ -36,6 +36,19 @@ describe("/authorize", () => {
     expect(response.status).toBe(400);
   });
 
+  it("[GET] 200 - shows the form for a terminal client's loopback callback", async () => {
+    const terminal = new URLSearchParams(params);
+    terminal.set("redirect_uri", "http://127.0.0.1:53682/callback");
+    terminal.set("resource", `${testbed().app.url}/sandbox`);
+    const response = await fetch(
+      `${testbed().app.url}/authorize?${terminal.toString()}`,
+    );
+    expect(response.status).toBe(200);
+    expect(await response.text()).toContain(
+      "Conectá tu aplicación local con Cresium",
+    );
+  });
+
   it("[GET] 302 - sends invalid_target back when resource is missing", async () => {
     const response = await fetch(
       `${testbed().app.url}/authorize?${params.toString()}`,

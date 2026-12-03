@@ -6,6 +6,7 @@ import {
   RESPONSE_TYPE,
 } from "./constants.ts";
 import { CRESIUM_LOGO_SVG } from "./logo.ts";
+import { isLoopback } from "./redirect.ts";
 import type { AuthorizePageRequest } from "./types.ts";
 
 const HTML_ESCAPES: Readonly<Record<string, string>> = {
@@ -15,6 +16,8 @@ const HTML_ESCAPES: Readonly<Record<string, string>> = {
   '"': "&quot;",
   "'": "&#39;",
 };
+
+const LOCAL_CLIENT_NAME = "tu aplicación local";
 
 const ENVIRONMENT_CHIPS = {
   sandbox: { label: "Sandbox", note: "Pruebas, sin plata real" },
@@ -94,7 +97,9 @@ export function renderAuthorizePage({
   apiKey = "",
   companyId = "",
 }: AuthorizePageRequest): string {
-  const client = escapeHtml(new URL(request.redirectUri).host);
+  const client = isLoopback(request.redirectUri)
+    ? LOCAL_CLIENT_NAME
+    : escapeHtml(new URL(request.redirectUri).host);
   const chip = ENVIRONMENT_CHIPS[request.environment];
   const alert = problem
     ? `<p class="alert" role="alert">${escapeHtml(problem)}</p>`
@@ -104,7 +109,7 @@ export function renderAuthorizePage({
     `<div class="head">
 <span class="chip ${request.environment}">${chip.label} · ${chip.note}</span>
 <h1>Conectá ${client} con Cresium</h1>
-<p class="lead">${client} va a poder consultar y operar tu cuenta con estas credenciales de API. No ve tu secret: recibe un token cifrado.</p>
+<p class="lead">${client.charAt(0).toUpperCase()}${client.slice(1)} va a poder consultar y operar tu cuenta con estas credenciales de API. No ve tu secret: recibe un token cifrado.</p>
 </div>
 ${alert}
 <form method="post" autocomplete="off">

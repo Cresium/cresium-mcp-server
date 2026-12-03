@@ -12,6 +12,7 @@ import {
   TOKEN_ENDPOINT_AUTH_METHOD,
 } from "./constants.ts";
 import { oauthErrorResponse } from "./http.ts";
+import { isAllowedRedirect } from "./redirect.ts";
 import type { OAuthDeps } from "./types.ts";
 
 const registrationSchema = z.object({
@@ -42,7 +43,7 @@ export function createRegisterEndpoint({
       const { redirect_uris: redirectUris, client_name: clientName } =
         parsed.data;
       const unknown = redirectUris.filter(
-        (uri) => !config.oauth.redirectUris.includes(uri),
+        (uri) => !isAllowedRedirect(uri, config.oauth.redirectUris),
       );
       if (unknown.length > 0) {
         throw new OAuthError(
