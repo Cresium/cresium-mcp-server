@@ -14,7 +14,9 @@ import { LOOPBACK_HOSTNAMES } from "../constants.ts";
 import { createDocsTools } from "../docs/tools.ts";
 import { createMcpEndpoint } from "../mcp/server.ts";
 import { createAccessTokenReader } from "../oauth/access.ts";
+import { OAUTH_PATHS } from "../oauth/constants.ts";
 import { createMetadataEndpoint } from "../oauth/metadata.ts";
+import { createRegisterEndpoint } from "../oauth/register.ts";
 import { resourceUrl } from "../oauth/resource.ts";
 import { createSealer } from "../oauth/seal.ts";
 import { ENVIRONMENTS } from "../partner/constants.ts";
@@ -44,6 +46,14 @@ export function createApp({ config, logger }: AppDeps): Express {
   app.use(originValidation(allowedHosts));
 
   const sealer = createSealer(config.oauth.sealingKey);
+  const oauth = { config, logger, sealer };
+  const onerror = (error: Error): void => {
+    logger.error({ err: error }, "oauth handler error");
+  };
+  app.post(
+    OAUTH_PATHS.register,
+    toNodeHandler({ fetch: createRegisterEndpoint(oauth) }, { onerror }),
+  );
 
   const ensureConnected = createConnectionGuard();
   const tools = [...API_TOOLS, ...createDocsTools(config.docsUrl)];

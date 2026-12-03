@@ -23,3 +23,10 @@ export const GRANT_TYPES = [
 export const RESPONSE_TYPE = "code";
 export const TOKEN_ENDPOINT_AUTH_METHOD = "none";
 export const OFFLINE_ACCESS_SCOPE = "offline_access";
+
+export const MS_PER_SECOND = 1000;
+
+export const NO_STORE_HEADERS = {
+  "Cache-Control": "no-store",
+  Pragma: "no-cache",
+} as const;
