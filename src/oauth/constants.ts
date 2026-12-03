@@ -40,6 +40,7 @@ export const MS_PER_SECOND = 1000;
 
 export const CHECK_FAILED =
   "No pudimos validar las credenciales con Cresium. Probá de nuevo en unos minutos.";
+export const CONTACT_EMAIL = "info@cresium.com";
 export const COMPANY_ID_INVALID = "El company ID tiene que ser un número.";
 export const UNKNOWN_CLIENT =
   "El pedido de conexión no vino de un cliente conocido.";

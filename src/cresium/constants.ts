@@ -23,26 +23,32 @@ export const TIMESTAMP_PLACEHOLDER = `<${MAGE_HEADERS.timestamp}>`;
 
 export const DRY_RUN_NOTE = `No se envió nada a Cresium. Para firmar este pedido en código propio: ${MAGE_HEADERS.signature} = base64(HMAC-SHA256(secret, signedText)), reemplazando ${TIMESTAMP_PLACEHOLDER} por el valor del header ${MAGE_HEADERS.timestamp} (ISO 8601, a menos de 60 segundos de la hora real).`;
 
-/** What each mage authentication failure means for the partner's headers, matched against the error message. */
+/** What each mage authentication failure means for the partner's headers (hint) and on the OAuth login form (formHint), matched against the error message. */
 export const AUTH_PROBLEMS = [
   {
     match: "Partner not found",
     hint: `${CREDENTIAL_HEADERS.apiKey} no existe en este ambiente.`,
+    formHint: "Esa API key no existe en este ambiente.",
   },
   {
     match: "Invalid signature",
     hint: `${CREDENTIAL_HEADERS.secret} no corresponde a esa ${CREDENTIAL_HEADERS.apiKey}.`,
+    formHint: "El secret no corresponde a esa API key.",
   },
   {
     match: "Company not found in partner",
     hint: `${CREDENTIAL_HEADERS.companyId} no pertenece a esa ${CREDENTIAL_HEADERS.apiKey}.`,
+    formHint: "El company ID no pertenece a esa API key.",
   },
   {
     match: "Company is not approved",
     hint: `La empresa de ${CREDENTIAL_HEADERS.companyId} todavía no está aprobada.`,
+    formHint: "La empresa todavía no está aprobada.",
   },
   {
     match: "does not have permission",
     hint: "La key no tiene permiso para esta operación: pedilo a Cresium.",
+    formHint:
+      "Esa API key no tiene permiso para consultar saldos. Pedilo a Cresium.",
   },
 ] as const;

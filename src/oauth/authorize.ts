@@ -2,6 +2,7 @@ import type { Logger } from "pino";
 
 import { checkConnection } from "../api/connection.ts";
 import { BAD_REQUEST_STATUS, FOUND_STATUS, OK_STATUS } from "../constants.ts";
+import { AUTH_PROBLEMS } from "../cresium/constants.ts";
 import { UserFacingError } from "../errors.ts";
 import { COMPANY_ID_PATTERN } from "../partner/constants.ts";
 import type { PartnerCredentials, PartnerSession } from "../partner/types.ts";
@@ -62,7 +63,9 @@ async function credentialsProblem(
     return;
   } catch (error) {
     checkLogger.warn({ err: error }, "oauth credentials rejected");
-    return error instanceof UserFacingError ? error.message : CHECK_FAILED;
+    const reason = error instanceof UserFacingError ? error.message : "";
+    const problem = AUTH_PROBLEMS.find(({ match }) => reason.includes(match));
+    return problem?.formHint ?? CHECK_FAILED;
   }
 }
 
