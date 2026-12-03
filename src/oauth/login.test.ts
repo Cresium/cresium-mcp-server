@@ -56,7 +56,9 @@ describe("/authorize", () => {
       `${testbed().app.url}/authorize?${valid.toString()}`,
     );
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("PRODUCCIÓN");
+    expect(await response.text()).toContain(
+      "Producción · Datos y plata reales",
+    );
     expect(response.headers.get("x-frame-options")).toBe("DENY");
   });
 
@@ -92,7 +94,7 @@ describe("/authorize", () => {
       VALID_LOGIN,
     );
     const html = await response.text();
-    expect(html).toContain("Cresium respondió 503");
+    expect(html).toContain("No pudimos validar las credenciales");
     expect(html).not.toContain("no corresponde");
   });
 
