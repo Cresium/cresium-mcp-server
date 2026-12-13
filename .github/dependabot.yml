@@ -1,0 +1,24 @@
+version: 2
+registries:
+  cresium-npm:
+    type: npm-registry
+    url: https://registry.npmjs.org
+    token: ${{ secrets.NPM_TOKEN }}
+updates:
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: daily
+    registries:
+      - cresium-npm
+    commit-message:
+      prefix: chore(deps)
+    groups:
+      compatible:
+        update-types: [patch, minor]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore(ci)
