@@ -11,7 +11,7 @@ function isHttpsOrLoopback(value: string): boolean {
 const secureUrl = z
   .url({ protocol: /^https?$/ })
   .refine(isHttpsOrLoopback, {
-    message: "must use https unless it points at localhost",
+    error: "must use https unless it points at localhost",
   })
   .transform((value) => value.replace(/\/$/, ""));
 
