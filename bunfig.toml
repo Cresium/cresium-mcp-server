@@ -1,4 +1,5 @@
 [install]
+exact = true
 peer = false
 
 [test]
